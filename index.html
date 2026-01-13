@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Думан & Рамиля</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body { font-family: 'Great Vibes', cursive; }
+
+    .top {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 100;
+    }
+
+    .top button {
+      padding: 6px 10px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.8);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .page {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 120px;
+      text-align: center;
+      color: white;
+      background-size: cover;
+      background-position: top center;
+      background-repeat: no-repeat;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+
+    .text {
+      position: relative;
+      z-index: 2;
+      max-width: 90%;
+    }
+
+    h1 { font-size: 48px; margin-bottom: 20px; }
+    h2 { font-size: 36px; margin-bottom: 15px; }
+    h3 { font-size: 22px; margin-bottom: 10px; }
+    p  { font-size: 22px; line-height: 1.6; }
+
+    a { color: white; font-size: 20px; text-decoration: underline; }
+
+    .photo1 { background-image: url("photo/photo1.jpg"); }
+    .photo2 { background-image: url("photo/photo2.jpg"); }
+    .photo3 { background-image: url("photo/photo3.jpg"); }
+    .photo4 { background-image: url("photo/photo4.jpg"); }
+    .photo5 { background-image: url("photo/photo5.jpg"); }
+
+    .ru, .kz { display: none; }
+
+    .rsvp label {
+      display: block;
+      margin: 8px 0;
+      font-size: 20px;
+    }
+
+    .rsvp input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-family: Arial, sans-serif;
+    }
+
+    .rsvp button {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      background: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="top">
+  <button onclick="toggleMusic()">🎵</button>
+  <button onclick="setLang('ru')">RU</button>
+  <button onclick="setLang('kz')">KZ</button>
+</div>
+
+<audio id="music" src="music/music.mp3"></audio>
+
+<!-- 1 -->
+<section class="page photo1 ru">
+  <div class="text">
+    <h1>Думан & Рамиля</h1>
+    <p>С любовью приглашаем вас разделить самый важный день нашей жизни</p>
+  </div>
+</section>
+
+<section class="page photo1 kz">
+  <div class="text">
+    <h1>Думан & Рамиля</h1>
+    <p>Сүйіспеншілікпен өміріміздің ең маңызды күнін бірге өткізуге шақырамыз</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="page photo2 ru">
+  <div class="text">
+    <h2>Дорогие гости!</h2>
+    <p>Будем рады видеть вас и разделить с вами нашу радость.</p>
+  </div>
+</section>
+
+<section class="page photo2 kz">
+  <div class="text">
+    <h2>Құрметті қонақтар!</h2>
+    <p>Сіздерді осы қуанышымызбен бөлісуге шақырамыз.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+ <section class="page photo3 ru">
+  <div class="text">
+    <h2>Дата и время</h2>
+
+    <div class="date-heart">
+      <div class="day">07</div>
+      <div class="heart">❤️</div>
+      <div class="month">Февраля</div>
+      <div class="year">2026</div>
+      <div class="note">💍 День нашей свадьбы<br>🕕 Начало в 18:00</div>
+    </div>
+  </div>
+</section>
+
+<section class="page photo3 kz">
+  <div class="text">
+    <h2>Той күні мен уақыты</h2>
+
+    <div class="date-heart">
+      <div class="day">07</div>
+      <div class="heart">❤️</div>
+      <div class="month">Ақпан</div>
+      <div class="year">2026</div>
+      <div class="note">💍 Біздің той күніміз<br>🕕 Басталуы: 18:00</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 4 -->
+<section class="page photo4 ru">
+  <div class="text">
+    <h2>Место проведения</h2>
+    <p>Банкетный зал «Дильназ»</p>
+    <a href="https://go.2gis.com/QFykM" target="_blank">📍 Открыть в 2GIS</a>
+
+    <hr style="margin:20px 0; opacity:.4;">
+
+    <h3>Подтвердите участие</h3>
+    <form class="rsvp" onsubmit="sendRSVP('ru'); return false;">
+      <input id="name_ru" type="text" placeholder="Имя и фамилия" required>
+
+      <label><input type="radio" name="rsvp_ru" value="Приеду" required> Я приеду</label>
+      <label><input type="radio" name="rsvp_ru" value="С супругом"> С супругом(ой)</label>
+      <label><input type="radio" name="rsvp_ru" value="Не смогу"> Не смогу</label>
+
+      <button type="submit">📩 Отправить</button>
+    </form>
+  </div>
+</section>
+
+<section class="page photo4 kz">
+  <div class="text">
+    <h2>Өтетін орны</h2>
+    <p>«Дильназ» банкет залы</p>
+    <a href="https://go.2gis.com/QFykM" target="_blank">📍 2GIS арқылы ашу</a>
+
+    <hr style="margin:20px 0; opacity:.4;">
+
+    <h3>Қатысатыныңызды растаңыз</h3>
+    <form class="rsvp" onsubmit="sendRSVP('kz'); return false;">
+      <input id="name_kz" type="text" placeholder="Аты-жөніңіз" required>
+
+      <label><input type="radio" name="rsvp_kz" value="Келемін" required> Келемін</label>
+      <label><input type="radio" name="rsvp_kz" value="Жұбайыммен"> Жұбайыммен</label>
+      <label><input type="radio" name="rsvp_kz" value="Келе алмаймын"> Келе алмаймын</label>
+
+      <button type="submit">📩 Жіберу</button>
+    </form>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="page photo5 ru">
+  <div class="text">
+    <p><strong>С любовью 🤍<br>Думан и Рамиля</strong></p>
+
+    <div class="timer">
+      <h3>До свадьбы осталось</h3>
+      <div class="countdown" id="countdown-ru"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page photo5 kz">
+  <div class="text">
+    <p><strong>Ізгі ниетпен 🤍<br>Думан мен Рамиля</strong></p>
+
+    <div class="timer">
+      <h3>Тойға дейін қалды</h3>
+      <div class="countdown" id="countdown-kz"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+function toggleMusic() {
+  const m = document.getElementById('music');
+  m.paused ? m.play() : m.pause();
+}
+
+function setLang(lang) {
+  document.querySelectorAll('.ru').forEach(e => e.style.display = lang === 'ru' ? 'flex' : 'none');
+  document.querySelectorAll('.kz').forEach(e => e.style.display = lang === 'kz' ? 'flex' : 'none');
+}
+setLang('ru');
+
+function sendRSVP(lang) {
+  const phone = "77053330989";
+  const name = document.getElementById(lang === 'ru' ? 'name_ru' : 'name_kz').value;
+  const option = document.querySelector(`input[name="rsvp_${lang}"]:checked`).value;
+
+  const msg = lang === 'ru'
+    ? `Здравствуйте!%0AИмя: ${name}%0AОтвет: ${option}`
+    : `Сәлеметсіз бе!%0AАты-жөні: ${name}%0AЖауап: ${option}`;
+
+  window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+}
+</script>
+<script>
+const weddingDate = new Date("2026-02-07T18:00:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const diff = weddingDate - now;
+
+  if (diff <= 0) return;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  const html = `
+    <div><span>${days}</span><small>дней</small></div>
+    <div><span>${hours}</span><small>часов</small></div>
+    <div><span>${minutes}</span><small>мин</small></div>
+    <div><span>${seconds}</span><small>сек</small></div>
+  `;
+
+  const ru = document.getElementById("countdown-ru");
+  const kz = document.getElementById("countdown-kz");
+
+  if (ru) ru.innerHTML = html;
+  if (kz) kz.innerHTML = html;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
